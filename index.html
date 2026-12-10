@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Glitch Lab · Diseños para corte y grabado</title>
+  <meta name="description" content="Biblioteca Glitch Lab: explorá y descargá diseños SVG y PDF listos para corte láser, grabado y proyectos de madera.">
+  <meta property="og:site_name" content="Biblioteca Glitch Lab">
+  <meta property="og:title" content="Biblioteca Glitch Lab · Diseños para corte y grabado">
+  <meta property="og:description" content="Explorá y descargá diseños SVG y PDF listos para corte láser, grabado y proyectos de madera.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/glitchlab-logo.webp">
+  <meta name="theme-color" content="#14110d">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div id="notice" class="notice" hidden>
+    <div class="notice-inner">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <p id="noticeText">Vista previa local. No publiques este sitio hasta confirmar la licencia de distribución.</p>
+      <button id="noticeClose" class="notice-close" type="button" aria-label="Cerrar aviso">✕</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Biblioteca Glitch Lab, inicio">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+          <circle cx="12" cy="12" r="4.2"/>
+        </svg>
+      </span>
+      <span class="brand-text"><span class="brand-prefix">Biblioteca </span><b>Glitch Lab</b></span>
+    </a>
+    <nav class="topnav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a>
+      <button id="randomTop" class="linkbtn" type="button">Sorprendeme</button>
+      <a id="donateTop" class="btn btn-donate" href="#" target="_blank" rel="noopener" hidden>Invitame un cafecito</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="spark" aria-hidden="true">✦</span> Archivos listos para tu láser</p>
+        <h1 id="heroTitle">Encontrá el diseño perfecto<br><em>para cortar, grabar y crear.</em></h1>
+        <p class="hero-sub">Explorá <strong id="heroTotal">miles de</strong> diseños en SVG y PDF. Buscá por nombre, personaje, categoría o pack, y descargá al instante.</p>
+
+        <div class="searchbox">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.2"/><path d="m20 20-3.2-3.2"/>
+          </svg>
+          <label class="sr-only" for="search">Buscar diseños</label>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar: dragón, caja, llavero, Mickey, navidad…">
+          <button id="searchClear" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>✕</button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="stats" aria-label="Resumen del catálogo">
+          <div class="stat"><b id="statDesigns">—</b><span>diseños</span></div>
+          <div class="stat"><b id="statPacks">—</b><span>packs</span></div>
+          <div class="stat"><b id="statCats">—</b><span>categorías</span></div>
+          <div class="stat"><b id="statSize">—</b><span>de archivos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalog" aria-labelledby="catalogTitle">
+      <div class="catalog-head">
+        <div>
+          <p class="eyebrow small">Catálogo</p>
+          <h2 id="catalogTitle">Explorá la biblioteca</h2>
+        </div>
+        <div class="results-count" aria-live="polite">
+          <b id="resultCount">—</b> <span id="resultLabel">diseños</span>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-block">
+          <div class="filter-label">Packs</div>
+          <div id="packChips" class="chips" role="group" aria-label="Filtrar por pack"></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="field">
+            <label for="category">Categoría</label>
+            <select id="category"></select>
+          </div>
+          <div class="field">
+            <label for="sort">Ordenar por</label>
+            <select id="sort">
+              <option value="relevance">Relevancia</option>
+              <option value="az">Nombre (A–Z)</option>
+              <option value="pack">Pack y categoría</option>
+            </select>
+          </div>
+          <div class="field field-formats">
+            <span class="field-label" id="formatLabel">Formato</span>
+            <div class="format-toggles" role="group" aria-labelledby="formatLabel">
+              <button class="toggle" type="button" data-format="svg" aria-pressed="true">SVG</button>
+              <button class="toggle" type="button" data-format="pdf" aria-pressed="true">PDF</button>
+            </div>
+          </div>
+          <button id="randomBtn" class="btn btn-ghost btn-random" type="button" title="Abrir un diseño al azar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Sorprendeme
+          </button>
+        </div>
+      </div>
+
+      <div id="loader" class="loader" role="status">
+        <span class="loader-ring" aria-hidden="true"></span>
+        <p>Cargando el catálogo…</p>
+      </div>
+
+      <div id="grid" class="grid" role="list" aria-label="Diseños"></div>
+
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3>No encontramos diseños con esos filtros</h3>
+        <p>Probá con otra palabra o quitá algún filtro.</p>
+        <button id="clearFilters" class="btn btn-primary" type="button">Limpiar filtros</button>
+      </div>
+
+      <div class="more-wrap">
+        <button id="loadMore" class="btn btn-ghost" type="button" hidden>Cargar más diseños</button>
+      </div>
+
+      <div id="status" class="status" hidden role="alert"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="footer-logo" src="./assets/glitchlab-logo.webp" alt="Glitch Lab" width="600" height="119" loading="lazy">
+        <div>
+          <p class="footer-title">Biblioteca Glitch Lab</p>
+          <p id="footerNote" class="footer-note">Diseños para corte y grabado. Descargas gratuitas.</p>
+        </div>
+      </div>
+      <div class="footer-actions">
+        <a id="donateFooter" class="cafecito-btn" href="https://cafecito.app/luketah" target="_blank" rel="noopener" hidden>
+          <img srcset="https://cdn.cafecito.app/imgs/buttons/button_5.png 1x, https://cdn.cafecito.app/imgs/buttons/button_5_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_5_3.75x.png 3.75x" src="https://cdn.cafecito.app/imgs/buttons/button_5.png" alt="Invitame un café en cafecito.app" loading="lazy" />
+        </a>
+        <a class="footer-link" href="#catalogo">Volver al catálogo ↑</a>
+      </div>
+    </div>
+    <p class="footer-small">Hecho con cariño para la comunidad maker. Verificá la licencia de cada diseño antes de usarlo comercialmente.</p>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detailTitle">
+    <button id="detailClose" class="detail-close" type="button" aria-label="Cerrar detalle">✕</button>
+    <div class="detail-layout">
+      <div class="detail-preview">
+        <div id="detailMedia" class="detail-media">
+          <img id="detailImg" alt="" loading="eager">
+          <div id="detailFallback" class="detail-fallback" hidden>
+            <span id="detailFallbackExt">SVG</span>
+            <p>Sin vista previa</p>
+          </div>
+        </div>
+        <div class="detail-tags">
+          <span id="detailPack" class="tag"></span>
+          <span id="detailCat" class="tag tag-soft"></span>
+        </div>
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow small">Diseño</p>
+        <h2 id="detailTitle">—</h2>
+        <p id="detailMeta" class="detail-meta">—</p>
+        <div class="detail-files-head">
+          <h3>Archivos</h3>
+          <span id="detailFileCount"></span>
+        </div>
+        <div id="detailFiles" class="detail-files"></div>
+        <div id="detailDonate" class="detail-donate" hidden>
+          <div>
+            <p class="donate-title">¿Te sirvió este diseño?</p>
+            <p class="donate-sub">Podés invitarme un cafecito para mantener la biblioteca online.</p>
+          </div>
+          <a id="donateDetail" class="btn btn-donate" href="#" target="_blank" rel="noopener">Cafecito ☕</a>
+        </div>
+        <p class="detail-hint">Los archivos se descargan en su formato original.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">Activá JavaScript para usar el buscador y descargar los diseños.</div>
+  </noscript>
+
+  <script src="./assets/config.js"></script>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

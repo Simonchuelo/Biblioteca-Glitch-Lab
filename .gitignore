@@ -1,0 +1,10 @@
+# Salidas de prueba y registros
+build.log
+site_test/
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
